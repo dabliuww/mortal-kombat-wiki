@@ -332,5 +332,4 @@ Route::get('/pesquisa/sugestoes', [
     'sugestoes',
 ])->middleware('throttle:120,1')->name('pesquisa.sugestoes');
 
-
 require __DIR__.'/settings.php';
