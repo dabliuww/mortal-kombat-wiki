@@ -1,16 +1,19 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-use App\Models\Personagem;
-use App\Models\Jogo;
-use App\Models\Reino;
-use App\Http\Controllers\ProfileController;
-use App\Http\Controllers\FavoriteController;
-use App\Http\Controllers\ComentarioController;
-use App\Http\Controllers\ContribuicaoController;
-use App\Http\Controllers\AdminController;
+use App\Http\Controllers\Admin\ConteudoController;
 use App\Http\Controllers\Admin\ContribuicaoController as AdminContribuicaoController;
 use App\Http\Controllers\Admin\UsuarioController as AdminUsuarioController;
+use App\Http\Controllers\AdminController;
+use App\Http\Controllers\ComentarioController;
+use App\Http\Controllers\ContribuicaoController;
+use App\Http\Controllers\FavoriteController;
+use App\Http\Controllers\PersonagemController;
+use App\Http\Controllers\PesquisaController;
+use App\Http\Controllers\ProfileController;
+use App\Models\Jogo;
+use App\Models\Personagem;
+use App\Models\Reino;
+use Illuminate\Support\Facades\Route;
 
 // ==========================================
 // PÁGINA INICIAL
@@ -56,42 +59,50 @@ Route::get('/historia', function () {
 
 Route::get('/personagens/scorpion', function () {
     $personagem = Personagem::where('nome', 'Scorpion')->firstOrFail();
-    return app(\App\Http\Controllers\PersonagemController::class)->show($personagem);
+
+    return app(PersonagemController::class)->show($personagem);
 });
 
 Route::get('/personagens/sub-zero', function () {
     $personagem = Personagem::where('nome', 'Sub-Zero')->firstOrFail();
-    return app(\App\Http\Controllers\PersonagemController::class)->show($personagem);
+
+    return app(PersonagemController::class)->show($personagem);
 });
 
 Route::get('/personagens/liu-kang', function () {
     $personagem = Personagem::where('nome', 'Liu Kang')->firstOrFail();
-    return app(\App\Http\Controllers\PersonagemController::class)->show($personagem);
+
+    return app(PersonagemController::class)->show($personagem);
 });
 
 Route::get('/personagens/raiden', function () {
     $personagem = Personagem::where('nome', 'Raiden')->firstOrFail();
-    return app(\App\Http\Controllers\PersonagemController::class)->show($personagem);
+
+    return app(PersonagemController::class)->show($personagem);
 });
 
 Route::get('/personagens/johnny-cage', function () {
     $personagem = Personagem::where('nome', 'Johnny Cage')->firstOrFail();
-    return app(\App\Http\Controllers\PersonagemController::class)->show($personagem);
+
+    return app(PersonagemController::class)->show($personagem);
 });
 
 Route::get('/personagens/kitana', function () {
     $personagem = Personagem::where('nome', 'Kitana')->firstOrFail();
-    return app(\App\Http\Controllers\PersonagemController::class)->show($personagem);
+
+    return app(PersonagemController::class)->show($personagem);
 });
 
 Route::get('/personagens/mileena', function () {
     $personagem = Personagem::where('nome', 'Mileena')->firstOrFail();
-    return app(\App\Http\Controllers\PersonagemController::class)->show($personagem);
+
+    return app(PersonagemController::class)->show($personagem);
 });
 
 Route::get('/personagens/kunglao', function () {
     $personagem = Personagem::where('nome', 'Kung Lao')->firstOrFail();
-    return app(\App\Http\Controllers\PersonagemController::class)->show($personagem);
+
+    return app(PersonagemController::class)->show($personagem);
 });
 
 Route::get('/personagens/kung-lao', function () {
@@ -100,22 +111,26 @@ Route::get('/personagens/kung-lao', function () {
 
 Route::get('/personagens/rain', function () {
     $personagem = Personagem::where('nome', 'Rain')->firstOrFail();
-    return app(\App\Http\Controllers\PersonagemController::class)->show($personagem);
+
+    return app(PersonagemController::class)->show($personagem);
 });
 
 Route::get('/personagens/noob-saibot', function () {
     $personagem = Personagem::where('nome', 'Noob Saibot')->firstOrFail();
-    return app(\App\Http\Controllers\PersonagemController::class)->show($personagem);
+
+    return app(PersonagemController::class)->show($personagem);
 });
 
 Route::get('/personagens/reptile', function () {
     $personagem = Personagem::where('nome', 'Reptile')->firstOrFail();
-    return app(\App\Http\Controllers\PersonagemController::class)->show($personagem);
+
+    return app(PersonagemController::class)->show($personagem);
 });
 
 Route::get('/personagens/ermac', function () {
     $personagem = Personagem::where('nome', 'Ermac')->firstOrFail();
-    return app(\App\Http\Controllers\PersonagemController::class)->show($personagem);
+
+    return app(PersonagemController::class)->show($personagem);
 });
 
 // ==========================================
@@ -236,7 +251,6 @@ Route::middleware(['auth', 'admin'])
 
     });
 
-
 /*
 |--------------------------------------------------------------------------
 | MODERACAO ADMINISTRATIVA DE COMENTARIOS
@@ -248,15 +262,14 @@ Route::middleware(['auth', 'admin'])
     ->name('admin.')
     ->group(function () {
 
-        Route::get('/comentarios', [\App\Http\Controllers\Admin\ComentarioController::class, 'index'])
+        Route::get('/comentarios', [App\Http\Controllers\Admin\ComentarioController::class, 'index'])
             ->name('comentarios.index');
 
-        Route::delete('/comentarios/{id}', [\App\Http\Controllers\Admin\ComentarioController::class, 'destroy'])
+        Route::delete('/comentarios/{id}', [App\Http\Controllers\Admin\ComentarioController::class, 'destroy'])
             ->whereNumber('id')
             ->name('comentarios.destroy');
 
     });
-
 
 /*
 |--------------------------------------------------------------------------
@@ -269,35 +282,34 @@ Route::middleware(['auth', 'admin'])
     ->name('admin.conteudo.')
     ->group(function () {
 
-        Route::get('/{tipo}', [\App\Http\Controllers\Admin\ConteudoController::class, 'index'])
+        Route::get('/{tipo}', [ConteudoController::class, 'index'])
             ->whereIn('tipo', ['personagens', 'jogos', 'reinos'])
             ->name('index');
 
-        Route::get('/{tipo}/novo', [\App\Http\Controllers\Admin\ConteudoController::class, 'create'])
+        Route::get('/{tipo}/novo', [ConteudoController::class, 'create'])
             ->whereIn('tipo', ['personagens', 'jogos', 'reinos'])
             ->name('create');
 
-        Route::post('/{tipo}', [\App\Http\Controllers\Admin\ConteudoController::class, 'store'])
+        Route::post('/{tipo}', [ConteudoController::class, 'store'])
             ->whereIn('tipo', ['personagens', 'jogos', 'reinos'])
             ->name('store');
 
-        Route::get('/{tipo}/{id}/editar', [\App\Http\Controllers\Admin\ConteudoController::class, 'edit'])
+        Route::get('/{tipo}/{id}/editar', [ConteudoController::class, 'edit'])
             ->whereIn('tipo', ['personagens', 'jogos', 'reinos'])
             ->whereNumber('id')
             ->name('edit');
 
-        Route::put('/{tipo}/{id}', [\App\Http\Controllers\Admin\ConteudoController::class, 'update'])
+        Route::put('/{tipo}/{id}', [ConteudoController::class, 'update'])
             ->whereIn('tipo', ['personagens', 'jogos', 'reinos'])
             ->whereNumber('id')
             ->name('update');
 
-        Route::delete('/{tipo}/{id}', [\App\Http\Controllers\Admin\ConteudoController::class, 'destroy'])
+        Route::delete('/{tipo}/{id}', [ConteudoController::class, 'destroy'])
             ->whereIn('tipo', ['personagens', 'jogos', 'reinos'])
             ->whereNumber('id')
             ->name('destroy');
 
     });
-
 
 // ==========================================
 // PERFIS DINAMICOS DE PERSONAGENS
@@ -305,18 +317,20 @@ Route::middleware(['auth', 'admin'])
 
 Route::get(
     '/personagens/perfil/{personagem}',
-    [\App\Http\Controllers\PersonagemController::class, 'show']
+    [PersonagemController::class, 'show']
 )
     ->whereNumber('personagem')
     ->name('personagens.show');
 
-
 Route::get('/pesquisa', [
-    \App\Http\Controllers\PesquisaController::class,
-    'index'
+    PesquisaController::class,
+    'index',
 ])->middleware('throttle:60,1')->name('pesquisa.index');
 
 Route::get('/pesquisa/sugestoes', [
-    \App\Http\Controllers\PesquisaController::class,
-    'sugestoes'
+    PesquisaController::class,
+    'sugestoes',
 ])->middleware('throttle:120,1')->name('pesquisa.sugestoes');
+
+
+require __DIR__.'/settings.php';

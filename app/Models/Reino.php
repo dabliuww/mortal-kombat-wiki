@@ -13,9 +13,10 @@ class Reino extends Model
         'nome',
         'nome_original',
         'descricao',
-        'numero'
+        'numero',
     ];
 
+    /** @return MorphMany<Comentario, $this> */
     public function comentarios(): MorphMany
     {
         return $this->morphMany(Comentario::class, 'comentavel');

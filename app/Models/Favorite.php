@@ -14,11 +14,13 @@ class Favorite extends Model
         'favoritable_type',
     ];
 
+    /** @return BelongsTo<User, $this> */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }
 
+    /** @return MorphTo<Model, $this> */
     public function favoritable(): MorphTo
     {
         return $this->morphTo();

@@ -3,8 +3,10 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\User;
 use App\Models\Contribuicao;
+use App\Models\User;
+use Illuminate\Contracts\View\View;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -13,7 +15,7 @@ class UsuarioController extends Controller
 {
     // LISTAR USUÁRIOS
 
-    public function index(Request $request)
+    public function index(Request $request): View
     {
         $busca = trim((string) $request->query('busca', ''));
         $role = $request->query('role', 'todos');
@@ -57,11 +59,11 @@ class UsuarioController extends Controller
 
     // VISUALIZAR USUÁRIO
 
-    public function show(int $id)
+    public function show(int $id): View
     {
         $usuario = User::withCount([
             'favorites',
-            'comentarios'
+            'comentarios',
         ])->findOrFail($id);
 
         $totalContribuicoes = Contribuicao::where(
@@ -77,7 +79,7 @@ class UsuarioController extends Controller
 
     // ALTERAR PERMISSÕES
 
-    public function update(Request $request, int $id)
+    public function update(Request $request, int $id): RedirectResponse
     {
         $dados = $request->validate([
             'role' => ['required', 'in:admin,user'],
@@ -127,7 +129,7 @@ class UsuarioController extends Controller
 
     // EXCLUIR USUÁRIO
 
-    public function destroy(int $id)
+    public function destroy(int $id): RedirectResponse
     {
         if ($id === Auth::id()) {
             return back()->with(

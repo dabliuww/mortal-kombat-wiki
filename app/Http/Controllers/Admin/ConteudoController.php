@@ -3,15 +3,18 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\Personagem;
 use App\Models\Jogo;
+use App\Models\Personagem;
 use App\Models\Reino;
+use Illuminate\Contracts\View\View;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 
 class ConteudoController extends Controller
 {
+    /** @return array{model: class-string<Personagem|Jogo|Reino>, titulo: string, singular: string, campos: array<string, array{string, string, bool}>} */
     private function configuracao(string $tipo): array
     {
         return match ($tipo) {
@@ -66,6 +69,7 @@ class ConteudoController extends Controller
         };
     }
 
+    /** @return list<string> */
     private function personagensOriginais(): array
     {
         return [
@@ -84,6 +88,10 @@ class ConteudoController extends Controller
         ];
     }
 
+    /**
+     * @param  array{model: class-string<Personagem|Jogo|Reino>, titulo: string, singular: string, campos: array<string, array{string, string, bool}>}  $config
+     * @return array<string, mixed>
+     */
     private function validar(
         Request $request,
         array $config,
@@ -132,7 +140,7 @@ class ConteudoController extends Controller
             if ($campo === 'imagem') {
                 $regra[] = function ($attribute, $value, $fail) {
                     if (
-                        !preg_match(
+                        ! preg_match(
                             '~^(https?://|/(?!/)|imagens/|storage/)~i',
                             $value
                         )
@@ -148,7 +156,7 @@ class ConteudoController extends Controller
         return $request->validate($regras);
     }
 
-    public function index(Request $request, string $tipo)
+    public function index(Request $request, string $tipo): View
     {
         $config = $this->configuracao($tipo);
 
@@ -183,7 +191,7 @@ class ConteudoController extends Controller
         ));
     }
 
-    public function create(string $tipo)
+    public function create(string $tipo): View
     {
         $config = $this->configuracao($tipo);
 
@@ -204,9 +212,9 @@ class ConteudoController extends Controller
     private function destinoRetorno(
         Request $request,
         string $tipo,
-        $item
+        Personagem|Jogo|Reino $item
     ): string {
-        if ($tipo === 'personagens') {
+        if ($item instanceof Personagem) {
 
             if ($request->input('retorno') === 'perfil') {
                 return $item->perfilUrl();
@@ -214,14 +222,14 @@ class ConteudoController extends Controller
 
             if ($request->input('retorno') === 'catalogo') {
                 return url('/personagens')
-                    . '?selecionado=' . $item->id;
+                    .'?selecionado='.$item->id;
             }
         }
 
         return route('admin.conteudo.index', $tipo);
     }
 
-    public function store(Request $request, string $tipo)
+    public function store(Request $request, string $tipo): RedirectResponse
     {
         $config = $this->configuracao($tipo);
 
@@ -233,7 +241,7 @@ class ConteudoController extends Controller
             ->with('success', 'Conteúdo cadastrado com sucesso!');
     }
 
-    public function edit(string $tipo, int $id)
+    public function edit(string $tipo, int $id): View
     {
         $config = $this->configuracao($tipo);
 
@@ -253,7 +261,7 @@ class ConteudoController extends Controller
         ));
     }
 
-    public function update(Request $request, string $tipo, int $id)
+    public function update(Request $request, string $tipo, int $id): RedirectResponse
     {
         $config = $this->configuracao($tipo);
 
@@ -277,7 +285,7 @@ class ConteudoController extends Controller
             ->with('success', 'Conteúdo atualizado com sucesso!');
     }
 
-    public function destroy(string $tipo, int $id)
+    public function destroy(string $tipo, int $id): RedirectResponse
     {
         $config = $this->configuracao($tipo);
 
@@ -297,7 +305,7 @@ class ConteudoController extends Controller
 
             $item->comentarios()->delete();
 
-            if (method_exists($item, 'favorites')) {
+            if ($item instanceof Personagem || $item instanceof Jogo) {
                 $item->favorites()->delete();
             }
 

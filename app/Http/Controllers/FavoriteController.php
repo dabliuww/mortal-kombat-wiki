@@ -2,13 +2,15 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Personagem;
 use App\Models\Jogo;
+use App\Models\Personagem;
+use Illuminate\Contracts\View\View;
+use Illuminate\Http\RedirectResponse;
 
 class FavoriteController extends Controller
 {
     // Exibir favoritos
-    public function index()
+    public function index(): View
     {
         $favorites = auth()->user()
             ->favorites()
@@ -31,11 +33,11 @@ class FavoriteController extends Controller
     }
 
     // Adicionar favorito
-    public function store(string $type, int $id)
+    public function store(string $type, int $id): RedirectResponse
     {
         $model = $this->getModel($type);
 
-        if (!$model) {
+        if (! $model) {
             abort(404);
         }
 
@@ -50,11 +52,11 @@ class FavoriteController extends Controller
     }
 
     // Remover favorito
-    public function destroy(string $type, int $id)
+    public function destroy(string $type, int $id): RedirectResponse
     {
         $model = $this->getModel($type);
 
-        if (!$model) {
+        if (! $model) {
             abort(404);
         }
 

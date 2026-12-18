@@ -2,10 +2,14 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Personagem;
 use App\Models\Jogo;
+use App\Models\Personagem;
 use App\Models\Reino;
+use Illuminate\Contracts\View\View;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 
 class PesquisaController extends Controller
@@ -19,13 +23,21 @@ class PesquisaController extends Controller
         );
     }
 
+    /**
+     * @template TModel of \Illuminate\Database\Eloquent\Model
+     *
+     * @param  Builder<TModel>  $query
+     * @param  list<string>  $campos
+     * @return \Illuminate\Database\Eloquent\Collection<int, TModel>
+     */
     private function filtrar(
-        $query,
+        Builder $query,
         array $campos,
         string $termo,
         int $limite
-    ) {
-        return $query->get()
+    ): \Illuminate\Database\Eloquent\Collection {
+        /** @var \Illuminate\Database\Eloquent\Collection<int, TModel> $itens */
+        $itens = $query->get()
             ->filter(function ($item) use ($campos, $termo) {
 
                 foreach ($campos as $campo) {
@@ -41,8 +53,13 @@ class PesquisaController extends Controller
             })
             ->take($limite)
             ->values();
+
+        return $itens;
     }
 
+    /**
+     * @return array<string, Collection<int, covariant array{nome: string, tipo: string, descricao: string|null, imagem: string|null, url: string}>>
+     */
     private function buscar(string $busca, int $limite): array
     {
         $termo = $this->normalizar($busca);
@@ -115,7 +132,7 @@ class PesquisaController extends Controller
         return trim($dados['q'] ?? '');
     }
 
-    public function index(Request $request)
+    public function index(Request $request): View
     {
         $busca = $this->termo($request);
         $resultados = $this->buscar($busca, 50);
@@ -130,7 +147,7 @@ class PesquisaController extends Controller
         ));
     }
 
-    public function sugestoes(Request $request)
+    public function sugestoes(Request $request): JsonResponse
     {
         $resultados = $this->buscar(
             $this->termo($request),

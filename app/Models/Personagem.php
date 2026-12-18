@@ -29,6 +29,7 @@ class Personagem extends Model
         'finalizacoes',
     ];
 
+    /** @return MorphMany<Favorite, $this> */
     public function favorites(): MorphMany
     {
         return $this->morphMany(
@@ -37,6 +38,7 @@ class Personagem extends Model
         );
     }
 
+    /** @return MorphMany<Comentario, $this> */
     public function comentarios(): MorphMany
     {
         return $this->morphMany(
@@ -69,7 +71,7 @@ class Personagem extends Model
         $pagina = $this->paginaPersonalizada();
 
         if ($pagina !== null) {
-            return url('/personagens/' . $pagina);
+            return url('/personagens/'.$pagina);
         }
 
         return route('personagens.show', [
@@ -79,7 +81,7 @@ class Personagem extends Model
 
     public function imagemUrl(): ?string
     {
-        if (!$this->imagem) {
+        if (! $this->imagem) {
             return null;
         }
 
@@ -88,7 +90,7 @@ class Personagem extends Model
 
     public function iconeUrl(): ?string
     {
-        if (!$this->imagem) {
+        if (! $this->imagem) {
             return null;
         }
 

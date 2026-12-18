@@ -21,12 +21,14 @@ class Contribuicao extends Model
     ];
 
     // Usuário que enviou a contribuição
+    /** @return BelongsTo<User, $this> */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }
 
     // Administrador responsável pela análise
+    /** @return BelongsTo<User, $this> */
     public function revisor(): BelongsTo
     {
         return $this->belongsTo(User::class, 'revisado_por');

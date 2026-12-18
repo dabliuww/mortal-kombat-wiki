@@ -16,11 +16,13 @@ class Jogo extends Model
         'imagem',
     ];
 
+    /** @return MorphMany<Favorite, $this> */
     public function favorites(): MorphMany
     {
         return $this->morphMany(Favorite::class, 'favoritable');
     }
 
+    /** @return MorphMany<Comentario, $this> */
     public function comentarios(): MorphMany
     {
         return $this->morphMany(Comentario::class, 'comentavel');

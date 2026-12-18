@@ -19,7 +19,7 @@ return new class extends Migration
         Schema::table('personagens', function (Blueprint $table) {
             $table->dropColumn([
                 'titulo',
-                'informacoes_extras'
+                'informacoes_extras',
             ]);
         });
     }

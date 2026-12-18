@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Contribuicao;
+use Illuminate\Contracts\View\View;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -12,7 +14,7 @@ class ContribuicaoController extends Controller
     // LISTAR MINHAS CONTRIBUIÇÕES
     // ==========================================
 
-    public function index()
+    public function index(): View
     {
         $contribuicoes = Contribuicao::where('user_id', Auth::id())
             ->latest()
@@ -25,7 +27,7 @@ class ContribuicaoController extends Controller
     // FORMULÁRIO DE NOVA CONTRIBUIÇÃO
     // ==========================================
 
-    public function create()
+    public function create(): View
     {
         return view('contribuicoes.create');
     }
@@ -34,7 +36,7 @@ class ContribuicaoController extends Controller
     // ENVIAR CONTRIBUIÇÃO
     // ==========================================
 
-    public function store(Request $request)
+    public function store(Request $request): RedirectResponse
     {
         $dados = $request->validate([
             'tipo' => ['required', 'in:sugestao,correcao,novo_conteudo'],

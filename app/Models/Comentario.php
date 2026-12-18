@@ -15,11 +15,13 @@ class Comentario extends Model
         'conteudo',
     ];
 
+    /** @return BelongsTo<User, $this> */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }
 
+    /** @return MorphTo<Model, $this> */
     public function comentavel(): MorphTo
     {
         return $this->morphTo();

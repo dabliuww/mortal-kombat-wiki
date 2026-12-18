@@ -9,10 +9,18 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
+        $json = file_get_contents(
+            database_path('seeders/wiki-conteudo.json')
+        );
+
+        if ($json === false) {
+            throw new \RuntimeException(
+                'Nao foi possivel ler o arquivo de conteudo da Wiki.'
+            );
+        }
+
         $dados = json_decode(
-            file_get_contents(
-                database_path('seeders/wiki-conteudo.json')
-            ),
+            $json,
             true,
             512,
             JSON_THROW_ON_ERROR

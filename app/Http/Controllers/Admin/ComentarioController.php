@@ -4,14 +4,16 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Comentario;
-use App\Models\Personagem;
 use App\Models\Jogo;
+use App\Models\Personagem;
 use App\Models\Reino;
+use Illuminate\Contracts\View\View;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 
 class ComentarioController extends Controller
 {
-    public function index(Request $request)
+    public function index(Request $request): View
     {
         $dados = $request->validate([
             'busca' => ['nullable', 'string', 'max:150'],
@@ -67,7 +69,7 @@ class ComentarioController extends Controller
         ));
     }
 
-    public function destroy(int $id)
+    public function destroy(int $id): RedirectResponse
     {
         $comentario = Comentario::findOrFail($id);
 

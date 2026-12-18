@@ -2,16 +2,17 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Contracts\View\View;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Validation\Rule;
 
 class ProfileController extends Controller
 {
     /**
      * Exibir o perfil do usuário.
      */
-    public function edit()
+    public function edit(): View
     {
         return view('profile.edit', [
             'user' => auth()->user(),
@@ -21,7 +22,7 @@ class ProfileController extends Controller
     /**
      * Atualizar os dados do perfil.
      */
-    public function update(Request $request)
+    public function update(Request $request): RedirectResponse
     {
         $user = auth()->user();
 

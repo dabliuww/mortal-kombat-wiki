@@ -2,12 +2,13 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\User;
-use App\Models\Personagem;
-use App\Models\Jogo;
-use App\Models\Reino;
 use App\Models\Comentario;
 use App\Models\Contribuicao;
+use App\Models\Jogo;
+use App\Models\Personagem;
+use App\Models\Reino;
+use App\Models\User;
+use Illuminate\Contracts\View\View;
 
 class AdminController extends Controller
 {
@@ -15,7 +16,7 @@ class AdminController extends Controller
     // PAINEL ADMINISTRATIVO
     // ==========================================
 
-    public function index()
+    public function index(): View
     {
         $totalUsuarios = User::count();
 

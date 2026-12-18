@@ -4,6 +4,8 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Contribuicao;
+use Illuminate\Contracts\View\View;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -13,7 +15,7 @@ class ContribuicaoController extends Controller
     // LISTAR CONTRIBUIÇÕES
     // ==========================================
 
-    public function index(Request $request)
+    public function index(Request $request): View
     {
         $status = $request->query('status', 'todas');
 
@@ -52,7 +54,7 @@ class ContribuicaoController extends Controller
     // VISUALIZAR CONTRIBUIÇÃO
     // ==========================================
 
-    public function show(int $id)
+    public function show(int $id): View
     {
         $contribuicao = Contribuicao::with(['user', 'revisor'])
             ->findOrFail($id);
@@ -64,7 +66,7 @@ class ContribuicaoController extends Controller
     // ANALISAR CONTRIBUIÇÃO
     // ==========================================
 
-    public function update(Request $request, int $id)
+    public function update(Request $request, int $id): RedirectResponse
     {
         $dados = $request->validate([
             'status' => ['required', 'in:aprovada,recusada'],
@@ -72,7 +74,7 @@ class ContribuicaoController extends Controller
                 'nullable',
                 'required_if:status,recusada',
                 'string',
-                'max:2000'
+                'max:2000',
             ],
         ], [
             'status.required' => 'Selecione uma decisão.',

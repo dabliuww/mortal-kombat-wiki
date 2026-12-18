@@ -3,6 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Models\Comentario;
+use App\Models\Jogo;
+use App\Models\Personagem;
+use App\Models\Reino;
+use Illuminate\Contracts\View\View;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -12,7 +17,7 @@ class ComentarioController extends Controller
     // LISTAR COMENTÁRIOS DO USUÁRIO
     // ==========================================
 
-    public function index()
+    public function index(): View
     {
         $comentarios = Comentario::with('comentavel')
             ->where('user_id', Auth::id())
@@ -26,7 +31,7 @@ class ComentarioController extends Controller
     // PUBLICAR COMENTÁRIO
     // ==========================================
 
-    public function store(Request $request, string $tipo, int $id)
+    public function store(Request $request, string $tipo, int $id): RedirectResponse
     {
         $dados = $request->validate([
             'conteudo' => ['required', 'string', 'min:2', 'max:2000'],
@@ -38,7 +43,7 @@ class ComentarioController extends Controller
 
         $model = $this->getModel($tipo);
 
-        if (!$model) {
+        if (! $model) {
             abort(404);
         }
 
@@ -56,13 +61,13 @@ class ComentarioController extends Controller
     // EDITAR COMENTÁRIO
     // ==========================================
 
-    public function update(Request $request, int $id)
+    public function update(Request $request, int $id): RedirectResponse
     {
         $comentario = Comentario::findOrFail($id);
 
         if (
             $comentario->user_id !== Auth::id()
-            && !Auth::user()->isAdmin()
+            && ! Auth::user()->isAdmin()
         ) {
             abort(403);
         }
@@ -82,13 +87,13 @@ class ComentarioController extends Controller
     // EXCLUIR COMENTÁRIO
     // ==========================================
 
-    public function destroy(int $id)
+    public function destroy(int $id): RedirectResponse
     {
         $comentario = Comentario::findOrFail($id);
 
         if (
             $comentario->user_id !== Auth::id()
-            && !Auth::user()->isAdmin()
+            && ! Auth::user()->isAdmin()
         ) {
             abort(403);
         }
@@ -105,9 +110,9 @@ class ComentarioController extends Controller
     private function getModel(string $tipo): ?string
     {
         return match ($tipo) {
-            'personagem' => \App\Models\Personagem::class,
-            'jogo' => \App\Models\Jogo::class,
-            'reino' => \App\Models\Reino::class,
+            'personagem' => Personagem::class,
+            'jogo' => Jogo::class,
+            'reino' => Reino::class,
             default => null,
         };
     }
