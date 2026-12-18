@@ -70,7 +70,7 @@ O projeto foi desenvolvido aplicando conhecimentos de programação, desenvolvim
 - Personalização das informações e cores dos personagens.
 - Controle de acesso baseado nas permissões do usuário.
 
-## 📊 Conteúdo inicial
+##  Conteúdo inicial
 
 | Categoria | Quantidade |
 | --- | ---: |
@@ -81,7 +81,7 @@ O projeto foi desenvolvido aplicando conhecimentos de programação, desenvolvim
 
 O conteúdo é importado automaticamente durante a configuração inicial do banco de dados.
 
-## 🛠️ Tecnologias utilizadas
+##  Tecnologias utilizadas
 
 | Tecnologia | Finalidade |
 | --- | --- |
