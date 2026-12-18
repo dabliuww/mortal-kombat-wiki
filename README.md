@@ -18,7 +18,7 @@
 >
 > A finalidade educacional do projeto não implica autorização de uso ou transferência de direitos autorais.
 
-## 📖 Sobre o projeto
+##  Sobre o projeto
 
 A **Mortal Kombat Wiki** é uma enciclopédia digital interativa desenvolvida como projeto final escolar, com o objetivo de reunir e organizar informações sobre o universo da franquia Mortal Kombat.
 
@@ -28,14 +28,14 @@ O sistema também conta com uma área administrativa responsável pelo gerenciam
 
 O projeto foi desenvolvido aplicando conhecimentos de programação, desenvolvimento web, banco de dados, autenticação, segurança, design de interfaces e versionamento de código.
 
-## 👥 Integrantes
+##  Integrantes
 
 | Integrante | Número |
 | --- | --- |
 | Pedro Felipe | 37 |
 | Luiz Miguel | 28 |
 
-## ✨ Principais funcionalidades
+##  Principais funcionalidades
 
 ### Área pública
 
@@ -107,7 +107,7 @@ O conteúdo é importado automaticamente durante a configuração inicial do ban
 | GitHub | Hospedagem e colaboração |
 | GitHub Actions | Integração contínua |
 
-## 📋 Pré-requisitos
+##  Pré-requisitos
 
 Antes de iniciar a instalação, certifique-se de possuir as seguintes ferramentas.
 
@@ -136,7 +136,7 @@ O PHP deve possuir as extensões exigidas pelo Laravel, incluindo:
 
 **Não é necessário instalar MySQL, XAMPP ou configurar um servidor de banco de dados externo**, pois o projeto utiliza SQLite.
 
-## 🚀 Instalação e execução
+##  Instalação e execução
 
 As instruções a seguir utilizam o Windows PowerShell.
 
@@ -255,7 +255,7 @@ php artisan serve
 
 A aplicação estará disponível em http://127.0.0.1:8000.
 
-## 🔐 Acesso administrativo
+##  Acesso administrativo
 
 Por questões de segurança, o projeto não disponibiliza contas administrativas com senhas públicas ou predefinidas.
 
@@ -284,7 +284,7 @@ App\Models\User::where('email', 'seu-email@exemplo.com')->update(['role' => 'adm
 
 Esse procedimento é destinado exclusivamente ao responsável pela instalação local e não deve ser realizado em ambientes de terceiros sem autorização.
 
-## 🗄️ Banco de dados
+##  Banco de dados
 
 O projeto utiliza SQLite como sistema de gerenciamento de banco de dados, permitindo uma instalação simples e independente de servidores externos.
 
@@ -306,7 +306,7 @@ O sistema utiliza relacionamentos entre entidades por meio do Eloquent ORM.
 
 Dados pessoais, senhas e contas utilizadas durante o desenvolvimento não fazem parte do conteúdo inicial distribuído pelo repositório.
 
-## 📁 Estrutura do projeto
+##  Estrutura do projeto
 
 ```text
 mortal-kombat-wiki/
@@ -344,7 +344,7 @@ mortal-kombat-wiki/
 └── README.md
 ```
 
-## 🧪 Testes e qualidade do código
+##  Testes e qualidade do código
 
 O projeto utiliza ferramentas automatizadas para verificar a qualidade, a consistência e o funcionamento da aplicação.
 
@@ -401,7 +401,7 @@ npm.cmd audit
 
 Os resultados correspondem às verificações realizadas durante a finalização do projeto e podem variar conforme futuras alterações nas dependências e no código-fonte.
 
-## ⚙️ Integração contínua
+##  Integração contínua
 
 O repositório possui um fluxo de integração contínua configurado com GitHub Actions.
 
@@ -420,7 +420,7 @@ Essa configuração permite identificar problemas antes que novas alterações s
 
 [Acompanhar execuções do GitHub Actions](https://github.com/dabliuww/mortal-kombat-wiki/actions)
 
-## 🛡️ Segurança
+##  Segurança
 
 O projeto utiliza mecanismos de segurança disponibilizados pelo Laravel, incluindo:
 
@@ -438,7 +438,7 @@ Arquivos contendo configurações privadas, chaves de segurança, bancos de dado
 
 O projeto foi configurado para execução e avaliação em ambiente local de desenvolvimento.
 
-## 💻 Validação da instalação
+##  Validação da instalação
 
 Para garantir a reprodução do ambiente de desenvolvimento, o projeto foi clonado novamente em uma pasta independente e instalado seguindo as instruções deste README.
 
@@ -457,7 +457,7 @@ Durante esse processo, foram verificadas:
 
 A instalação limpa foi concluída com sucesso no Windows, demonstrando que o projeto pode ser executado a partir dos arquivos disponibilizados no GitHub, sem depender do ambiente original de desenvolvimento.
 
-## 🎓 Finalidade educacional
+##  Finalidade educacional
 
 Este projeto foi desenvolvido como atividade final escolar, colocando em prática conhecimentos relacionados a:
 
@@ -477,7 +477,7 @@ Este projeto foi desenvolvido como atividade final escolar, colocando em prátic
 
 A proposta foi desenvolver uma aplicação web funcional, integrando diferentes conhecimentos adquiridos durante a formação escolar.
 
-## 📌 Considerações finais
+##  Considerações finais
 
 A Mortal Kombat Wiki reúne funcionalidades de consulta, interação entre usuários e gerenciamento administrativo em uma única aplicação.
 
